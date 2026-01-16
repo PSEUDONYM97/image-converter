@@ -20,7 +20,7 @@ SETTINGS_FILE = SETTINGS_DIR / 'settings.json'
 # Default settings
 DEFAULT_SETTINGS = {
     "dark_mode": True,
-    "output_format": "jpeg",
+    "output_format": "jpeg",  # Default to JPEG (most common)
     "quality": 85,
     "png_compression": 6,
     "use_custom_output": False,
