@@ -1,17 +1,35 @@
 @echo off
-echo Building Image Converter...
+echo ========================================
+echo  Building Image Converter
+echo ========================================
 echo.
 
-REM Check if pyinstaller is available
-where pyinstaller >nul 2>&1
+:: Check Python
+python --version >nul 2>&1
 if %ERRORLEVEL% neq 0 (
-    echo PyInstaller not found. Installing...
-    pip install pyinstaller
+    echo ERROR: Python not found. Please install Python 3.10+
+    pause
+    exit /b 1
 )
 
-REM Build the exe
-pyinstaller --onefile --windowed --name="ImageConverter" main.py
+:: Install dependencies
+echo Installing dependencies...
+pip install customtkinter Pillow pyinstaller --quiet
 
+:: Build
 echo.
-echo Build complete! Find the exe in the dist folder.
+echo Building executable...
+pyinstaller --onefile --windowed --name="ImageConverter" --clean main.py
+
+if exist "dist\ImageConverter.exe" (
+    echo.
+    echo ========================================
+    echo  BUILD SUCCESSFUL!
+    echo  Output: dist\ImageConverter.exe
+    echo ========================================
+) else (
+    echo.
+    echo BUILD FAILED - check errors above
+)
+
 pause
